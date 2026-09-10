@@ -1,0 +1,4 @@
+ffmpeg-bin
+ffmpeg-*-static/
+ffmpeg-*.tar.xz
+*.orig.mp4
