@@ -1,26 +1,77 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
   <meta charset="UTF-8" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <meta name="description" content="Balady Cafe — a timeless Egyptian heritage café experience in Sharm El Sheikh." />
-
+  <meta name="description"
+    content="Balady Cafe is a heritage-inspired Egyptian café in Sharm El Sheikh, serving coffee, tea, memories, and a warm local atmosphere." />
+  <meta name="keywords"
+    content="Balady Cafe, Egyptian cafe Sharm El Sheikh, heritage café Egypt, coffee shop Sharm El Sheikh, traditional Egyptian café" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#17100b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Balady Cafe | Egyptian Heritage Café in Sharm El Sheikh" />
+  <meta property="og:description"
+    content="A nostalgic Egyptian café experience celebrating heritage, coffee, music and memories in Sharm El Sheikh." />
+  <meta property="og:image" content="assets/images/logo.png" />
+  <meta property="og:url" content="https://balady-cafe.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Balady Cafe | Sharm El Sheikh" />
+  <meta name="twitter:description"
+    content="A warm Egyptian heritage cafe in Sharm El Sheikh with coffee, memories, and culture." />
+  <meta name="twitter:image" content="assets/images/logo.png" />
+  <link rel="canonical" href="https://balady-cafe.com/" />
 
-  <title>Balady Cafe | Sharm El Sheikh</title>
+  <title>Balady Cafe | Egyptian Heritage Café in Sharm El Sheikh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
-
   <link rel="apple-touch-icon" href="assets/images/logo.png" />
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/animations.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Balady Cafe",
+      "image": "assets/images/logo.png",
+      "description": "Balady Cafe is a heritage-inspired Egyptian café in Sharm El Sheikh, blending traditional coffee culture, warm hospitality, and nostalgic memories.",
+      "servesCuisine": "Egyptian",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Block 27 & 28, Hadekat Al Hayawan Street, Cleopatra Mall",
+        "addressLocality": "Sharm El Sheikh",
+        "addressCountry": "EG"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 27.8827035,
+        "longitude": 34.3027978
+      },
+      "url": "https://balady-cafe.com/",
+      "sameAs": [
+        "https://www.instagram.com/balady.cafe",
+        "https://www.facebook.com/share/1BnWgUwWyb/",
+        "https://www.tiktok.com/@balady.cafe"
+      ],
+      "openingHours": "Mo-Su 00:00-23:59",
+      "telephone": "",
+      "areaServed": "Sharm El Sheikh"
+    }
+  </script>
 </head>
 
 <body>
@@ -68,7 +119,7 @@
     <section class="hero" id="home">
 
       <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-        <source src="assets/video/balady-hero.mp4" type="video/mp4" />
+        <source src="assets/video/hero.mp4" type="video/mp4" />
       </video>
 
       <div class="hero-overlay"></div>
@@ -129,151 +180,120 @@
 
 
     <!-- Story -->
-    <section class="story-section" id="story">
-
+    <section class="story-section" id="story" aria-labelledby="story-title">
       <div class="story-shell">
 
         <div class="story-copy">
-
-          <p class="section-kicker">
-            Our Story
+          <p class="story-eyebrow">Our story</p>
+          <h2 class="story-title" id="story-title">Come in.<br /><span>Take your time.</span></h2>
+          <p class="story-lead">
+            A cup of coffee, a familiar song, and a good reason to sit a little longer.
           </p>
-
-          <h2 class="story-title">
-            A café inspired by
-
-            <span>
-              Egyptian memories.
-            </span>
-          </h2>
-
           <p class="story-text">
-            Balady is more than a place to sit and drink coffee.
-            It is a journey through Egyptian culture, old cinema,
-            timeless music and the warmth of traditional cafés.
+            That’s the kind of place we want Balady to be. An Egyptian café
+            in Sharm El Sheikh, with wooden tables, old cinema portraits,
+            and music that feels familiar.
           </p>
-
           <p class="story-text">
-            Every corner tells a story through vintage portraits,
-            wooden furniture, heritage details and a nostalgic
-            atmosphere designed to make every visit memorable.
+            Stop by for tea. Bring a friend for coffee. There’s no special
+            occasion needed.
           </p>
-
-          <a href="#experience" class="story-link">
-            Discover the experience
-
-            <span aria-hidden="true">
-              →
-            </span>
+          <a href="#visit" class="story-link">
+            Find us in Sharm El Sheikh <span aria-hidden="true">↗</span>
           </a>
-
         </div>
 
 
-        <div class="story-visual">
-
-          <figure class="story-image story-image-main">
-            <img src="assets/images/cafe1.jpeg" alt="Traditional Egyptian café interior" loading="lazy" />
-          </figure>
-
-          <figure class="story-image story-image-small">
-            <img src="assets/images/cafe2.jpeg" alt="Vintage Egyptian café details" loading="lazy" />
-          </figure>
-
-          <div class="story-stamp">
-            <span>Balady</span>
-            <small>Egyptian Heritage Café</small>
-          </div>
-
+        <div class="story-media">
+          <video class="story-video" autoplay muted loop playsinline preload="metadata"
+            aria-label="Video of Balady Cafe">
+            <source src="assets/video/story.mp4" type="video/mp4" />
+            Your browser does not support video.
+            <a href="assets/video/story.mp4">Watch the Balady Cafe video</a>.
+          </video>
         </div>
-
       </div>
-
     </section>
 
 
     <!-- Experience -->
-    <section class="experience-section" id="experience">
-
+    <section class="experience-section" id="experience" aria-labelledby="experience-title">
       <div class="experience-shell">
 
         <div class="experience-heading">
+          <div class="experience-heading-main">
+            <p class="experience-eyebrow">
+              <span>The experience</span>
+            </p>
 
-          <p class="section-kicker">
-            The Experience
+            <h2 id="experience-title">
+              Feel at home
+              <span>at Balady.</span>
+            </h2>
+          </div>
+
+          <p class="experience-intro">
+            Settle into a chair, order your usual, and let the conversation carry on.
+            Balady is made for slow moments, familiar faces, and good company.
           </p>
-
-          <h2>
-            Egypt,
-
-            <span>
-              felt in every detail.
-            </span>
-          </h2>
-
         </div>
-
 
         <div class="experience-grid">
 
           <article class="experience-card">
+            <div class="experience-card-top">
+              <span class="experience-number" aria-hidden="true">01</span>
 
-            <span class="experience-number">
-              01
-            </span>
+              <span class="experience-line" aria-hidden="true"></span>
+            </div>
 
-            <h3>
-              Heritage Atmosphere
-            </h3>
+            <div class="experience-card-content">
+              <h3>Pull up a chair.</h3>
 
-            <p>
-              Vintage portraits, warm lighting, wooden furniture
-              and authentic Egyptian details bring old memories
-              back to life.
-            </p>
-
+              <p>
+                Warm light, wooden tables, and old cinema portraits create a familiar
+                place for conversation, company, or a quiet moment of your own.
+              </p>
+            </div>
           </article>
 
-
           <article class="experience-card">
+            <div class="experience-card-top">
+              <span class="experience-number" aria-hidden="true">02</span>
 
-            <span class="experience-number">
-              02
-            </span>
+              <span class="experience-line" aria-hidden="true"></span>
+            </div>
 
-            <h3>
-              Egyptian Flavors
-            </h3>
+            <div class="experience-card-content">
+              <h3>Have your usual.</h3>
 
-            <p>
-              Traditional coffee, tea and familiar flavors served
-              in an atmosphere inspired by timeless Egyptian cafés.
-            </p>
-
+              <p>
+                Traditional coffee, Egyptian tea, fresh juices, and familiar favourites.
+                Order what you love and make yourself comfortable.
+              </p>
+            </div>
           </article>
 
-
           <article class="experience-card">
+            <div class="experience-card-top">
+              <span class="experience-number" aria-hidden="true">03</span>
 
-            <span class="experience-number">
-              03
-            </span>
+              <span class="experience-line" aria-hidden="true"></span>
+            </div>
 
-            <h3>
-              Music & Memories
-            </h3>
+            <div class="experience-card-content">
+              <h3>Stay for a song.</h3>
 
-            <p>
-              A nostalgic setting inspired by Egyptian cinema,
-              music and the cultural icons that shaped generations.
-            </p>
-
+              <p>
+                Egyptian music, classic faces, and details inspired by the memories
+                we grew up with give Balady its unmistakable character.
+              </p>
+            </div>
           </article>
 
         </div>
 
       </div>
-
     </section>
 
 
@@ -288,7 +308,7 @@
             Our Menu
           </p>
 
-          <h2>
+          <h2 data-reveal>
             Find your
 
             <span>
@@ -314,7 +334,7 @@
         </div>
 
 
-        <div class="menu-qr-card">
+        <div class="menu-qr-card" data-reveal>
 
           <div class="qr-frame">
             <img src="assets/images/menu.jpeg" alt="Scan to view the Balady Cafe menu" loading="lazy" />
@@ -351,7 +371,7 @@
             Visit Balady
           </p>
 
-          <h2>
+          <h2 data-reveal>
             Come for the coffee.
 
             <span>
@@ -418,7 +438,7 @@
         </div>
 
 
-        <div class="visit-visual">
+        <div class="visit-visual" data-reveal>
 
           <div class="visit-map">
             <iframe
@@ -455,7 +475,7 @@
           Follow the story
         </p>
 
-        <h2>
+        <h2 data-reveal>
           Stay close to
 
           <span>

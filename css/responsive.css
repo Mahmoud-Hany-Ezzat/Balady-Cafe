@@ -7,10 +7,6 @@
         --section-space: 120px;
     }
 
-    .story-shell {
-        gap: 65px;
-    }
-
     .menu-shell {
         gap: 70px;
     }
@@ -62,50 +58,7 @@
         max-width: 720px;
 
         font-size:
-            clamp(62px, 10vw, 96px);
-    }
-
-
-    .story-shell {
-        grid-template-columns: 1fr;
-
-        gap: 70px;
-    }
-
-    .story-copy {
-        max-width: 720px;
-    }
-
-    .story-visual {
-        width: 100%;
-        max-width: 850px;
-
-        min-height: 600px;
-    }
-
-    .story-image-main {
-        width: 78%;
-        height: 500px;
-    }
-
-    .story-image-small {
-        width: 42%;
-        height: 300px;
-    }
-
-
-    .experience-grid {
-        grid-template-columns: 1fr;
-
-        margin-top: 65px;
-    }
-
-    .experience-card {
-        min-height: auto;
-    }
-
-    .experience-number {
-        margin-bottom: 50px;
+            clamp(56px, 9vw, 88px);
     }
 
 
@@ -178,15 +131,6 @@
         font-size: 16px;
     }
 
-    .story-title {
-        font-size:
-            clamp(52px, 10vw, 76px);
-    }
-
-    .experience-heading h2 {
-        font-size:
-            clamp(55px, 11vw, 82px);
-    }
 
     .menu-copy h2,
     .visit-copy h2 {
@@ -231,7 +175,8 @@
 
     .mobile-nav a {
         font-size:
-            clamp(32px, 10vw, 44px);
+            clamp(28px, 9vw, 40px);
+        line-height: 1.12;
     }
 
 
@@ -267,16 +212,16 @@
     .hero-location {
         margin-bottom: 17px;
 
-        font-size: 9px;
+        font-size: 11px;
 
         letter-spacing: 0.2em;
     }
 
     .hero-title {
         font-size:
-            clamp(52px, 15.5vw, 72px);
+            clamp(40px, 10.6vw, 66px);
 
-        line-height: 0.91;
+        line-height: 1.1;
     }
 
     .hero-copy {
@@ -284,7 +229,7 @@
 
         margin-top: 22px;
 
-        font-size: 14px;
+        font-size: 16px;
         line-height: 1.65;
     }
 
@@ -306,91 +251,17 @@
     }
 
 
-    .story-shell {
-        gap: 55px;
-    }
-
-    .story-title {
-        font-size:
-            clamp(48px, 14vw, 66px);
-    }
-
-    .story-text {
-        margin-top: 24px;
-
-        font-size: 14px;
-        line-height: 1.75;
-    }
-
-    .story-link {
-        margin-top: 30px;
-    }
-
-    .story-visual {
-        min-height: 470px;
-    }
-
-    .story-image-main {
-        width: 88%;
-        height: 390px;
-    }
-
-    .story-image-small {
-        width: 48%;
-        height: 220px;
-
-        border-width: 7px;
-    }
-
-    .story-stamp {
-        right: 1%;
-
-        width: 110px;
-        height: 110px;
-    }
-
-    .story-stamp span {
-        font-size: 22px;
-    }
-
-    .story-stamp small {
-        font-size: 6px;
-    }
-
-
-    .experience-heading h2 {
-        font-size:
-            clamp(50px, 14vw, 68px);
-    }
-
-    .experience-grid {
-        margin-top: 55px;
-    }
-
-    .experience-card {
-        padding: 30px;
-    }
-
-    .experience-number {
-        margin-bottom: 35px;
-    }
-
-    .experience-card h3 {
-        font-size: 30px;
-    }
-
-
     .menu-shell {
         gap: 55px;
     }
 
     .menu-copy h2 {
         font-size:
-            clamp(50px, 14vw, 68px);
+            clamp(36px, 9.5vw, 54px);
     }
 
-    .menu-copy > p {
-        font-size: 14px;
+    .menu-copy > p:not(.section-kicker) {
+        font-size: 16px;
         line-height: 1.75;
     }
 
@@ -420,11 +291,11 @@
 
     .visit-copy h2 {
         font-size:
-            clamp(50px, 14vw, 68px);
+            clamp(36px, 9.5vw, 54px);
     }
 
     .visit-intro {
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .visit-details {
@@ -458,6 +329,14 @@
         bottom: 18px;
 
         min-width: 0;
+        max-width: none;
+        padding: 18px 20px;
+    }
+
+    .visit-card small {
+        font-size: 10px;
+        letter-spacing: 0.11em;
+        line-height: 1.5;
     }
 
 
@@ -469,13 +348,13 @@
 
     .social-inner h2 {
         font-size:
-            clamp(54px, 16vw, 80px);
+            clamp(42px, 11vw, 68px);
     }
 
     .social-copy {
         margin-top: 24px;
 
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .social-links {
@@ -545,39 +424,82 @@
 
     .hero-title {
         font-size:
-            clamp(47px, 15vw, 60px);
+            clamp(36px, 10.6vw, 42px);
     }
 
-    .story-title,
-    .experience-heading h2,
     .menu-copy h2,
     .visit-copy h2 {
         font-size:
-            clamp(45px, 13vw, 58px);
+            clamp(36px, 9.5vw, 54px);
     }
 
-    .story-visual {
-        min-height: 420px;
-    }
-
-    .story-image-main {
-        height: 350px;
-    }
-
-    .story-image-small {
-        height: 190px;
-    }
-
-    .story-stamp {
-        width: 95px;
-        height: 95px;
-    }
-
-    .story-stamp span {
-        font-size: 19px;
-    }
 
     .visit-map {
         height: 420px;
+    }
+}
+
+/* Story: place the video below the copy on smaller screens. */
+@media (max-width: 768px) {
+    .story-shell {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 600px;
+        gap: 40px;
+    }
+
+    .story-video {
+        position: static;
+        height: auto;
+    }
+
+    .story-copy {
+        max-width: none;
+        padding-block: 0;
+    }
+
+    .story-title {
+        font-size: clamp(38px, 7.5vw, 54px);
+    }
+
+    .story-eyebrow {
+        margin-bottom: 18px;
+    }
+
+    .story-lead {
+        margin-top: 24px;
+        font-size: 20px;
+    }
+}
+
+
+/* Experience */
+@media (max-width: 768px) {
+    .experience-heading {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .experience-heading h2 {
+        font-size: clamp(30px, 6.5vw, 40px);
+    }
+
+    .experience-intro {
+        max-width: 48ch;
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .experience-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        margin-top: 40px;
+    }
+
+    .experience-number {
+        margin-bottom: 20px;
+    }
+
+    .experience-card p {
+        max-width: 52ch;
     }
 }

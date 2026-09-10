@@ -173,77 +173,6 @@
 }
 
 
-/* Story Images */
-
-.story-image-main {
-    animation:
-        story-main-float
-        7s
-        ease-in-out
-        infinite;
-}
-
-.story-image-small {
-    animation:
-        story-small-float
-        6s
-        ease-in-out
-        infinite;
-}
-
-.story-stamp {
-    animation:
-        stamp-float
-        6s
-        ease-in-out
-        infinite;
-}
-
-@keyframes story-main-float {
-
-    0%,
-    100% {
-        transform:
-            translateY(0);
-    }
-
-    50% {
-        transform:
-            translateY(-8px);
-    }
-}
-
-@keyframes story-small-float {
-
-    0%,
-    100% {
-        transform:
-            translateY(0);
-    }
-
-    50% {
-        transform:
-            translateY(9px);
-    }
-}
-
-@keyframes stamp-float {
-
-    0%,
-    100% {
-        transform:
-            rotate(-7deg)
-            translateY(0);
-    }
-
-    50% {
-        transform:
-            rotate(-4deg)
-            translateY(-7px);
-    }
-}
-
-
 /* QR */
 
 @media (min-width: 1025px) {
@@ -303,8 +232,6 @@
 
 @supports (animation-timeline: view()) {
 
-    .story-copy,
-    .experience-heading,
     .menu-copy,
     .visit-copy,
     .social-inner {
@@ -320,7 +247,6 @@
     }
 
 
-    .story-visual,
     .menu-qr-card,
     .visit-visual {
         animation:
@@ -335,31 +261,13 @@
     }
 
 
-    .experience-card {
-        animation:
-            scroll-card
-            linear both;
-
-        animation-timeline: view();
-
-        animation-range:
-            entry 10%
-            cover 30%;
-    }
 
 
-    .experience-card:nth-child(2) {
-        animation-range:
-            entry 15%
-            cover 35%;
-    }
 
 
-    .experience-card:nth-child(3) {
-        animation-range:
-            entry 20%
-            cover 40%;
-    }
+
+
+
 
 
     .footer-main {
@@ -474,19 +382,11 @@
 
 /* Image Hover */
 
-.story-image,
 .visit-map {
     transition:
         box-shadow
         500ms ease;
 }
-
-.story-image:hover {
-    box-shadow:
-        0 38px 90px
-        rgba(68, 45, 25, 0.24);
-}
-
 
 /* Reduced Motion */
 

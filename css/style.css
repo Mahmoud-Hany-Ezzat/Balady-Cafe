@@ -10,6 +10,11 @@ html {
     scroll-behavior: smooth;
 }
 
+:root {
+    --font-body: "Source Sans 3", "Trebuchet MS", sans-serif;
+    --font-display: "Fraunces", Georgia, serif;
+}
+
 body {
     margin: 0;
     min-width: 320px;
@@ -19,17 +24,43 @@ body {
     background: #17100b;
     color: #f5ede2;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
 
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 body.menu-open {
     overflow: hidden;
+}
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 850ms cubic-bezier(.22, 1, .36, 1),
+        transform 850ms cubic-bezier(.22, 1, .36, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 a {
@@ -93,21 +124,29 @@ figure {
 
 /* Common */
 
+/* Soft, nostalgic display type with an open, readable supporting face. */
+h1, h2, h3 {
+    text-wrap: balance;
+    overflow-wrap: normal;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+
 .section-kicker {
     margin: 0 0 20px;
 
     color: #8c6538;
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 
-    letter-spacing: 0.22em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
-.experience-section .section-kicker {
-    color: var(--gold-soft);
-}
 
 
 /* Header */
@@ -248,7 +287,7 @@ figure {
 
     border-radius: 999px;
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 
     letter-spacing: 0.12em;
@@ -375,12 +414,10 @@ figure {
 
     color: var(--cream);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
-    font-size: 38px;
+    font-size: clamp(30px, 9vw, 38px);
+    line-height: 1.08;
 
     text-align: center;
 }
@@ -482,10 +519,10 @@ figure {
 
     color: var(--gold-soft);
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 
-    letter-spacing: 0.24em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
@@ -494,18 +531,15 @@ figure {
 
     margin: 0;
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
     font-size:
-        clamp(68px, 7.6vw, 128px);
+        clamp(62px, 7vw, 112px);
 
     font-weight: 400;
 
-    letter-spacing: -0.062em;
-    line-height: 0.88;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
 }
 
 .hero-title span,
@@ -557,7 +591,7 @@ figure {
 
     border-radius: 999px;
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 
     letter-spacing: 0.11em;
@@ -626,7 +660,7 @@ figure {
     color:
         rgba(255, 255, 255, 0.55);
 
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 
     letter-spacing: 0.21em;
@@ -650,368 +684,241 @@ figure {
 /* Story */
 
 .story-section {
-    position: relative;
-
-    overflow: hidden;
-
-    padding:
-        var(--section-space)
-        0;
-
-    background:
-        radial-gradient(
-            circle at 85% 20%,
-            rgba(180, 128, 71, 0.12),
-            transparent 35%
-        ),
-        var(--cream-soft);
-
+    padding: clamp(64px, 8vw, 120px) 0;
+    background: #f2e8da;
+    border-top: 1px solid rgba(121, 84, 53, 0.14);
+    border-bottom: 1px solid rgba(121, 84, 53, 0.14);
     color: var(--text-dark);
+    scroll-margin-top: var(--header-height);
 }
 
 .story-shell {
     width: min(
         calc(100% - (var(--page-padding) * 2)),
-        var(--container-main)
+        var(--container-small)
     );
-
     margin-inline: auto;
-
     display: grid;
-    grid-template-columns:
-        0.9fr 1.1fr;
-
-    align-items: center;
-
-    gap: 100px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: clamp(40px, 6vw, 90px);
 }
 
 .story-copy {
-    max-width: 560px;
+    max-width: 460px;
+    min-width: 0;
+    padding-block: 12px;
+}
+
+/* The text sets the desktop row height; the video fills the right column. */
+.story-media {
+    position: relative;
+    min-width: 0;
+    border-radius: 6px;
+    box-shadow: 0 20px 48px -20px rgba(57, 34, 19, 0.35);
+}
+
+.story-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.story-video:focus-visible {
+    outline: 2px solid #795435;
+    outline-offset: 5px;
+}
+
+.story-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #795435;
+}
+
+.story-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: #a57950;
+}
+
+.story-title span {
+    color: #95613e;
 }
 
 .story-title {
     margin: 0;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size:
-        clamp(54px, 6vw, 92px);
-
+    font-family: var(--font-display);
+    font-size: clamp(38px, 4.3vw, 62px);
     font-weight: 400;
-
-    letter-spacing: -0.055em;
-    line-height: 0.94;
+    letter-spacing: -0.035em;
+    line-height: 1.16;
+    text-wrap: initial;
 }
 
-.story-title span {
-    display: block;
-
-    color: #9f6e3b;
-
-    font-style: italic;
+.story-lead {
+    margin: 28px 0 0;
+    font-size: 21px;
+    line-height: 1.5;
+    color: #493627;
+    max-width: 34ch;
 }
 
 .story-text {
-    max-width: 500px;
-
-    margin: 30px 0 0;
-
+    margin: 20px 0 0;
     color: var(--text-muted);
-
-    font-size: 16px;
-    line-height: 1.85;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-wrap: break-word;
 }
 
 .story-link {
     display: inline-flex;
     align-items: center;
-
-    gap: 16px;
-
-    margin-top: 38px;
-
-    color: #3a281b;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    gap: 18px;
+    min-height: 44px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(121, 84, 53, 0.25);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: color 200ms ease, border-color 200ms ease;
 }
 
 .story-link span {
-    transition: transform 200ms ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border: 1px solid rgba(121, 84, 53, 0.3);
+    border-radius: 50%;
+    color: #795435;
+    transition: background 200ms ease, color 200ms ease;
 }
 
 .story-link:hover span {
-    transform:
-        translateX(6px);
+    background: #795435;
+    color: #f2e8da;
 }
 
-
-/* Story Visual */
-
-.story-visual {
-    position: relative;
-
-    min-height: 670px;
+.story-link:hover {
+    color: #8c6538;
+    border-color: currentColor;
 }
 
-.story-image {
-    position: absolute;
-
-    overflow: hidden;
-
-    background: #cdbba6;
-
-    box-shadow:
-        0 30px 70px
-        rgba(68, 45, 25, 0.18);
-}
-
-.story-image img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    transition:
-        transform 1.2s
-        cubic-bezier(.22, 1, .36, 1);
-}
-
-.story-image:hover img {
-    transform: scale(1.045);
-}
-
-.story-image-main {
-    top: 0;
-    right: 0;
-
-    width: 75%;
-    height: 560px;
-}
-
-.story-image-small {
-    z-index: 2;
-
-    left: 0;
-    bottom: 0;
-
-    width: 43%;
-    height: 330px;
-
-    border:
-        10px solid
-        var(--cream-soft);
-}
-
-.story-stamp {
-    position: absolute;
-    z-index: 3;
-
-    right: 4%;
-    bottom: 2%;
-
-    width: 150px;
-    height: 150px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    border:
-        1px solid
-        rgba(79, 54, 34, 0.3);
-
-    border-radius: 50%;
-
-    background:
-        rgba(238, 227, 211, 0.9);
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    transform: rotate(-7deg);
-}
-
-.story-stamp span {
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size: 28px;
-    font-style: italic;
-}
-
-.story-stamp small {
-    max-width: 100px;
-
-    margin-top: 7px;
-
-    color: #8b6948;
-
-    font-size: 8px;
-    font-weight: 700;
-
-    line-height: 1.45;
-
-    letter-spacing: 0.12em;
-
-    text-align: center;
-    text-transform: uppercase;
+.story-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
 }
 
 
 /* Experience */
 
 .experience-section {
-    padding:
-        var(--section-space)
-        0;
-
-    background: #17100b;
-    color: var(--cream);
+    padding: clamp(64px, 8vw, 120px) 0;
+    background: #211810;
+    color: #f2e8da;
+    scroll-margin-top: var(--header-height);
 }
 
 .experience-shell {
     width: min(
         calc(100% - (var(--page-padding) * 2)),
-        var(--container-main)
+        var(--container-small)
     );
-
     margin-inline: auto;
 }
 
 .experience-heading {
-    max-width: 850px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: clamp(32px, 6vw, 90px);
+}
+
+.experience-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 24px;
+    color: #d0ae85;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.experience-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: #a57950;
 }
 
 .experience-heading h2 {
     margin: 0;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size:
-        clamp(58px, 7vw, 108px);
-
+    font-family: var(--font-display);
+    font-size: clamp(32px, 3.4vw, 46px);
     font-weight: 400;
-
-    letter-spacing: -0.055em;
-    line-height: 0.92;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-wrap: balance;
 }
 
-.experience-heading h2 span {
-    display: block;
-
-    color: var(--gold-soft);
-
-    font-style: italic;
+.experience-intro {
+    max-width: 35ch;
+    margin: 0 0 5px;
+    color: #c5b5a5;
+    font-size: 18px;
+    line-height: 1.75;
 }
 
 .experience-grid {
     display: grid;
-    grid-template-columns:
-        repeat(3, 1fr);
-
-    gap: 1px;
-
-    margin-top: 90px;
-
-    background:
-        rgba(255, 255, 255, 0.12);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 60px);
+    margin-top: 64px;
 }
 
 .experience-card {
-    position: relative;
-
-    min-height: 350px;
-
-    overflow: hidden;
-
-    padding: 42px;
-
-    background: #17100b;
-
-    transition:
-        background 350ms ease,
-        transform 350ms ease;
-}
-
-.experience-card::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: 0;
-
-    width: 100%;
-    height: 2px;
-
-    background: var(--gold-soft);
-
-    transform: scaleX(0);
-    transform-origin: left;
-
-    transition:
-        transform 400ms
-        cubic-bezier(.22, 1, .36, 1);
-}
-
-.experience-card:hover {
-    background: var(--dark-soft);
-
-    transform:
-        translateY(-7px);
-}
-
-.experience-card:hover::after {
-    transform: scaleX(1);
+    padding-top: 24px;
+    border-top: 1px solid #69513b;
 }
 
 .experience-number {
     display: block;
-
-    margin-bottom: 90px;
-
-    color: var(--gold-soft);
-
-    font-size: 11px;
-    font-weight: 700;
-
-    letter-spacing: 0.2em;
+    margin-bottom: 28px;
+    color: #d0ae85;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
 }
 
 .experience-card h3 {
-    margin: 0 0 18px;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size: 35px;
+    margin: 0 0 16px;
+    font-family: var(--font-display);
+    font-size: clamp(25px, 2.4vw, 30px);
     font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: initial;
 }
 
 .experience-card p {
+    max-width: 36ch;
     margin: 0;
-
-    color:
-        rgba(255, 255, 255, 0.6);
-
-    font-size: 14px;
-    line-height: 1.8;
+    color: #c5b5a5;
+    font-size: 17px;
+    line-height: 1.75;
 }
 
 
@@ -1046,18 +953,15 @@ figure {
 .menu-copy h2 {
     margin: 0;
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
     font-size:
-        clamp(58px, 6.5vw, 96px);
+        clamp(48px, 5vw, 80px);
 
     font-weight: 400;
 
-    letter-spacing: -0.055em;
-    line-height: 0.92;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
 }
 
 .menu-copy h2 span {
@@ -1068,7 +972,7 @@ figure {
     font-style: italic;
 }
 
-.menu-copy > p {
+.menu-copy > p:not(.section-kicker) {
     max-width: 500px;
 
     margin: 28px 0 0;
@@ -1142,7 +1046,7 @@ figure {
 
     color: #96704c;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 0.16em;
@@ -1152,12 +1056,10 @@ figure {
 .qr-content strong {
     display: block;
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
-    font-size: 34px;
+    font-size: 30px;
+    line-height: 1.2;
     font-weight: 400;
 }
 
@@ -1202,18 +1104,15 @@ figure {
 .visit-copy h2 {
     margin: 0;
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
     font-size:
-        clamp(58px, 6vw, 92px);
+        clamp(48px, 4.8vw, 76px);
 
     font-weight: 400;
 
-    letter-spacing: -0.055em;
-    line-height: 0.94;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
 }
 
 .visit-copy h2 span {
@@ -1253,7 +1152,7 @@ figure {
 .visit-detail span {
     color: #98704b;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 0.15em;
@@ -1265,7 +1164,7 @@ figure {
 
     color: #4d4035;
 
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
 }
 
@@ -1289,7 +1188,7 @@ figure {
 }
 
 .visit-secondary {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 
     letter-spacing: 0.12em;
@@ -1358,11 +1257,17 @@ figure {
 
     color: #c7a477;
 
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 
     letter-spacing: 0.14em;
     text-transform: uppercase;
+}
+
+.visit-card small {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .visit-card strong {
@@ -1370,10 +1275,7 @@ figure {
 
     margin: 7px 0;
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
     font-size: 28px;
     font-weight: 400;
@@ -1447,28 +1349,25 @@ figure {
 .social-inner > p:first-child {
     margin: 0 0 18px;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 
-    letter-spacing: 0.22em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
 .social-inner h2 {
     margin: 0;
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
     font-size:
-        clamp(58px, 8vw, 118px);
+        clamp(52px, 7vw, 104px);
 
     font-weight: 400;
 
-    letter-spacing: -0.06em;
-    line-height: 0.9;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
 }
 
 .social-inner h2 span {
@@ -1566,7 +1465,7 @@ figure {
 }
 
 .social-name {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 0.13em;
@@ -1645,7 +1544,7 @@ figure {
     color:
         rgba(255, 255, 255, 0.52);
 
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.8;
 }
 
@@ -1656,10 +1555,10 @@ figure {
 
     color: var(--gold-soft);
 
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 
-    letter-spacing: 0.2em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
@@ -1675,10 +1574,7 @@ figure {
     color:
         rgba(255, 255, 255, 0.7);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: var(--font-display);
 
     font-size: 17px;
 
@@ -1711,7 +1607,7 @@ figure {
     color:
         rgba(255, 255, 255, 0.68);
 
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
 
     letter-spacing: 0.08em;
@@ -1770,7 +1666,7 @@ figure {
 
     color: var(--gold-soft);
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 
     letter-spacing: 0.12em;
@@ -1810,7 +1706,7 @@ figure {
     color:
         rgba(255, 255, 255, 0.34);
 
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 
     letter-spacing: 0.12em;
