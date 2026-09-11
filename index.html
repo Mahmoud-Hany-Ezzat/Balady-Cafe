@@ -29,12 +29,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Source+Sans+3:wght@400;600;700&display=swap"
     rel="stylesheet" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="apple-touch-icon" href="assets/images/logo.png" />
+
+  <!-- The hero poster is now the largest visible element on first paint (the
+       video itself is deferred, see js/main.js), so preload it as the LCP candidate. -->
+  <link rel="preload" as="image" href="assets/images/hero-poster.jpg" fetchpriority="high" />
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css" />
@@ -78,10 +82,11 @@
 
   <!-- Header -->
   <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="nav-shell">
 
       <a href="#home" class="brand" aria-label="Balady Cafe home">
-        <img src="assets/images/logo.png" alt="Balady Cafe" class="brand-logo" />
+        <img src="assets/images/logo.png" alt="Balady Cafe" class="brand-logo" width="180" height="60" />
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
@@ -118,8 +123,9 @@
     <!-- Hero -->
     <section class="hero" id="home">
 
-      <video class="hero-video" autoplay muted loop playsinline preload="metadata">
-        <source src="assets/video/hero.mp4" type="video/mp4" />
+      <video class="hero-video" data-lazy muted loop playsinline preload="none"
+        poster="assets/images/hero-poster.jpg" aria-hidden="true">
+        <source data-src="assets/video/hero.mp4" type="video/mp4" />
       </video>
 
       <div class="hero-overlay"></div>
@@ -183,7 +189,7 @@
     <section class="story-section" id="story" aria-labelledby="story-title">
       <div class="story-shell">
 
-        <div class="story-copy">
+        <div class="story-copy" data-reveal>
           <p class="story-eyebrow">Our story</p>
           <h2 class="story-title" id="story-title">Come in.<br /><span>Take your time.</span></h2>
           <p class="story-lead">
@@ -204,10 +210,10 @@
         </div>
 
 
-        <div class="story-media">
-          <video class="story-video" autoplay muted loop playsinline preload="metadata"
-            aria-label="Video of Balady Cafe">
-            <source src="assets/video/story.mp4" type="video/mp4" />
+        <div class="story-media" data-reveal data-reveal-delay="150">
+          <video class="story-video" data-lazy muted loop playsinline preload="none"
+            poster="assets/images/story-poster.jpg" aria-label="Video of Balady Cafe">
+            <source data-src="assets/video/story.mp4" type="video/mp4" />
             Your browser does not support video.
             <a href="assets/video/story.mp4">Watch the Balady Cafe video</a>.
           </video>
@@ -220,7 +226,7 @@
     <section class="experience-section" id="experience" aria-labelledby="experience-title">
       <div class="experience-shell">
 
-        <div class="experience-heading">
+        <div class="experience-heading" data-reveal>
           <div class="experience-heading-main">
             <p class="experience-eyebrow">
               <span>The experience</span>
@@ -240,7 +246,7 @@
 
         <div class="experience-grid">
 
-          <article class="experience-card">
+          <article class="experience-card" data-reveal data-reveal-delay="0">
             <div class="experience-card-top">
               <span class="experience-number" aria-hidden="true">01</span>
 
@@ -257,7 +263,7 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card" data-reveal data-reveal-delay="120">
             <div class="experience-card-top">
               <span class="experience-number" aria-hidden="true">02</span>
 
@@ -274,7 +280,7 @@
             </div>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card" data-reveal data-reveal-delay="240">
             <div class="experience-card-top">
               <span class="experience-number" aria-hidden="true">03</span>
 
@@ -337,7 +343,8 @@
         <div class="menu-qr-card" data-reveal>
 
           <div class="qr-frame">
-            <img src="assets/images/menu.jpeg" alt="Scan to view the Balady Cafe menu" loading="lazy" />
+            <img src="assets/images/menu.jpeg" alt="Scan to view the Balady Cafe menu" loading="lazy" decoding="async"
+              width="400" height="400" />
           </div>
 
           <div class="qr-content">
@@ -571,7 +578,7 @@
         <div class="footer-brand-column">
 
           <a href="#home" class="footer-brand" aria-label="Balady Cafe home">
-            <img src="assets/images/logo.png" alt="Balady Cafe" />
+            <img src="assets/images/logo.png" alt="Balady Cafe" width="220" height="76" loading="lazy" decoding="async" />
           </a>
 
           <p>
@@ -693,7 +700,8 @@
   </footer>
 
 
-  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
 
 </body>
 

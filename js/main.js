@@ -3,8 +3,8 @@
 const header = document.getElementById("site-header");
 const menuButton = document.getElementById("menu-button");
 const mobileNav = document.getElementById("mobile-nav");
-const heroVideo = document.querySelector(".hero-video");
-const revealItems = document.querySelectorAll("[data-reveal]");
+const lazyVideos = document.querySelectorAll("video[data-lazy]");
+const currentYear = document.getElementById("current-year");
 
 
 /* =========================================================
@@ -33,12 +33,87 @@ updateHeader();
    VIDEO
    ========================================================= */
 
-if (heroVideo) {
+/*
+ * Both background videos ship with `preload="none"` and no `src` on their
+ * <source> (it lives in `data-src`). Nothing is downloaded until this code
+ * decides it's worth it, and only for the video that's actually on screen:
+ *  - Respects prefers-reduced-motion and Data Saver / slow connections —
+ *    in either case the poster image is the final experience, zero video
+ *    bytes are ever requested.
+ *  - Otherwise, an IntersectionObserver fetches + plays a video only once
+ *    it's about to enter the viewport, and pauses (without re-fetching)
+ *    the moment it scrolls out, so an off-screen video never burns battery
+ *    or bandwidth.
+ *  - Playback also pauses whenever the tab is hidden.
+ */
+if (lazyVideos.length) {
 
-    heroVideo.play().catch(() => {
-        // Poster/frame stays visible if autoplay is blocked.
-    });
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
+    const connection =
+        navigator.connection ||
+        navigator.webkitConnection ||
+        navigator.mozConnection;
+
+    const isSlowConnection = Boolean(
+        connection &&
+        (connection.saveData ||
+            /^(slow-2g|2g)$/.test(connection.effectiveType || ""))
+    );
+
+    if (!prefersReducedMotion && !isSlowConnection) {
+
+        const visibleVideos = new Set();
+
+        function loadVideoSource(video) {
+            if (video.dataset.loaded) return;
+
+            const source = video.querySelector("source[data-src]");
+
+            if (source) {
+                source.src = source.dataset.src;
+                video.load();
+            }
+
+            video.dataset.loaded = "true";
+        }
+
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+
+                if (entry.isIntersecting) {
+                    visibleVideos.add(video);
+                    loadVideoSource(video);
+
+                    video.play().catch(() => {
+                        // Poster stays visible if autoplay is blocked.
+                    });
+                } else {
+                    visibleVideos.delete(video);
+                    video.pause();
+                }
+            });
+        }, {
+            threshold: 0.25,
+            rootMargin: "200px 0px"
+        });
+
+        lazyVideos.forEach((video) => videoObserver.observe(video));
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                visibleVideos.forEach((video) => video.pause());
+            } else {
+                visibleVideos.forEach((video) => {
+                    video.play().catch(() => {});
+                });
+            }
+        });
+    }
+    // Reduced motion / Save-Data: leave every video on its poster frame.
 }
 
 
@@ -76,21 +151,9 @@ document.addEventListener("keydown", (event) => {
 
 
 /* =========================================================
-   SCROLL REVEAL
+   FOOTER YEAR
    ========================================================= */
 
-if (revealItems.length) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.18,
-        rootMargin: "0px 0px -30px 0px"
-    });
-
-    revealItems.forEach((item) => revealObserver.observe(item));
+if (currentYear) {
+    currentYear.textContent = String(new Date().getFullYear());
 }

@@ -32,6 +32,11 @@ body {
     text-rendering: optimizeLegibility;
     word-wrap: break-word;
     overflow-wrap: anywhere;
+
+    /* Fraunces is an optical-size variable font; letting the browser pick
+       the right optical cut per heading size keeps thin strokes from
+       looking thin/wiry at large display sizes and thick at small ones. */
+    font-optical-sizing: auto;
 }
 
 body.menu-open {
@@ -166,6 +171,26 @@ p {
         background var(--transition),
         border-color var(--transition),
         backdrop-filter var(--transition);
+}
+
+.scroll-progress {
+    position: absolute;
+    z-index: 101;
+
+    left: 0;
+    bottom: -1px;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    transition: transform 80ms linear;
+
+    pointer-events: none;
 }
 
 .site-header.scrolled,
@@ -737,16 +762,9 @@ p {
     align-items: center;
     gap: 14px;
     margin: 0 0 24px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     color: #795435;
-}
-
-.story-eyebrow::before {
-    content: "";
-    width: 32px;
-    height: 1px;
-    background: #a57950;
 }
 
 .story-title span {
@@ -851,15 +869,8 @@ p {
     gap: 14px;
     margin: 0 0 24px;
     color: #d0ae85;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
-}
-
-.experience-eyebrow::before {
-    content: "";
-    width: 32px;
-    height: 1px;
-    background: #a57950;
 }
 
 .experience-heading h2 {
@@ -1080,8 +1091,12 @@ p {
         var(--section-space)
         0;
 
-    background: var(--cream-soft);
-    color: var(--text-dark);
+    background: var(--dark);
+    color: var(--cream);
+}
+
+.visit-section .section-kicker {
+    color: var(--gold-soft);
 }
 
 .visit-shell {
@@ -1118,7 +1133,7 @@ p {
 .visit-copy h2 span {
     display: block;
 
-    color: #9f6d3a;
+    color: var(--gold-soft);
 
     font-style: italic;
 }
@@ -1126,7 +1141,7 @@ p {
 .visit-intro {
     margin: 28px 0 0;
 
-    color: #66584b;
+    color: rgba(245, 237, 226, 0.62);
 
     font-size: 16px;
 }
@@ -1146,11 +1161,11 @@ p {
 
     border-top:
         1px solid
-        rgba(48, 32, 20, 0.18);
+        rgba(245, 237, 226, 0.16);
 }
 
 .visit-detail span {
-    color: #98704b;
+    color: var(--gold-soft);
 
     font-size: 12px;
     font-weight: 700;
@@ -1162,7 +1177,7 @@ p {
 .visit-detail p {
     margin: 12px 0 0;
 
-    color: #4d4035;
+    color: rgba(245, 237, 226, 0.8);
 
     font-size: 16px;
     line-height: 1.7;
@@ -1179,12 +1194,12 @@ p {
 }
 
 .visit-primary {
-    background: var(--dark-soft);
-    color: var(--cream);
+    background: var(--gold-soft);
+    color: var(--dark);
 }
 
 .visit-primary:hover {
-    background: #3b291c;
+    background: #efd3a5;
 }
 
 .visit-secondary {
@@ -1199,7 +1214,7 @@ p {
 }
 
 .visit-secondary:hover {
-    color: #9f6d3a;
+    color: var(--gold-soft);
 }
 
 .visit-visual {
@@ -1216,7 +1231,7 @@ p {
 
     box-shadow:
         0 40px 90px
-        rgba(73, 46, 25, 0.17);
+        rgba(0, 0, 0, 0.4);
 }
 
 .visit-map iframe {
@@ -1239,7 +1254,9 @@ p {
     padding: 25px;
 
     background:
-        rgba(28, 19, 13, 0.93);
+        rgba(43, 30, 20, 0.92);
+
+    border: 1px solid rgba(225, 189, 133, 0.18);
 
     color: var(--cream);
 
@@ -1248,7 +1265,7 @@ p {
 
     box-shadow:
         0 20px 50px
-        rgba(0, 0, 0, 0.15);
+        rgba(0, 0, 0, 0.35);
 }
 
 .visit-card span,

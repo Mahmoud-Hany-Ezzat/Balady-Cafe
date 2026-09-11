@@ -247,20 +247,6 @@
     }
 
 
-    .menu-qr-card,
-    .visit-visual {
-        animation:
-            scroll-visual
-            linear both;
-
-        animation-timeline: view();
-
-        animation-range:
-            entry 5%
-            cover 35%;
-    }
-
-
 
 
 

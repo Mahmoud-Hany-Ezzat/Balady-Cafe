@@ -450,6 +450,10 @@
     .story-video {
         position: static;
         height: auto;
+
+        /* Reserves the box before the (lazy, preload="none") video's
+           metadata arrives, so it can't cause layout shift on load. */
+        aspect-ratio: 4 / 3;
     }
 
     .story-copy {
