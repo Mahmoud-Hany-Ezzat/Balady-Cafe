@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://balady-cafe.vercel.app/sitemap.xml
