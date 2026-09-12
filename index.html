@@ -32,16 +32,14 @@
 
   <title>Balady Cafe | Egyptian Heritage Café in Sharm El Sheikh</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Source+Sans+3:wght@400;600;700&display=swap"
-    rel="stylesheet" />
-
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="apple-touch-icon" href="assets/images/logo.png" />
   <link rel="preload" as="image" href="assets/images/hero-poster.webp" fetchpriority="high" />
+
+  <!-- Fonts are self-hosted (see css/style.css @font-face rules); no external font request needed. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-400-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-sans-3-latin-400-normal.woff2" crossorigin />
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css" />
@@ -450,11 +448,17 @@
 
         <div class="visit-visual" data-reveal>
 
-          <div class="visit-map">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3526.627739130982!2d34.30279780000001!3d27.882703499999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1453492c233a1301%3A0x772f29b98a10455e!2z2YLZh9mI2Ycg2KjZhNiv2Yo!5e0!3m2!1sen!2seg!4v1787737317384!5m2!1sen!2seg"
-              title="Balady Cafe location in Sharm El Sheikh" loading="lazy" allowfullscreen
-              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <div class="visit-map" id="visit-map">
+            <button type="button" class="visit-map-load" id="visit-map-load"
+              aria-label="Load interactive Google Map for Balady Cafe">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8Z"
+                  fill="none" stroke="currentColor" stroke-width="1.6" />
+                <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+              <span>Load interactive map</span>
+            </button>
           </div>
 
           <div class="visit-card">

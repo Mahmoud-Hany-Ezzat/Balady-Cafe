@@ -5,6 +5,8 @@ const menuButton = document.getElementById("menu-button");
 const mobileNav = document.getElementById("mobile-nav");
 const lazyVideos = document.querySelectorAll("video[data-lazy]");
 const currentYear = document.getElementById("current-year");
+const mapContainer = document.getElementById("visit-map");
+const mapLoadButton = document.getElementById("visit-map-load");
 
 
 /* =========================================================
@@ -156,4 +158,30 @@ document.addEventListener("keydown", (event) => {
 
 if (currentYear) {
     currentYear.textContent = String(new Date().getFullYear());
+}
+
+
+/* =========================================================
+   MAPS EMBED (click-to-load)
+   ========================================================= */
+
+/*
+ * The Maps embed ships its own JS payload the moment the iframe exists in
+ * the DOM, whether or not anyone scrolls to it or interacts with it. Since
+ * it's below the fold and not needed for the page to be useful, it's only
+ * created on demand: a plain button sits in its place until clicked.
+ */
+if (mapContainer && mapLoadButton) {
+    mapLoadButton.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+
+        iframe.src =
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3526.627739130982!2d34.30279780000001!3d27.882703499999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1453492c233a1301%3A0x772f29b98a10455e!2z2YLZh9mI2Ycg2KjZhNiv2Yo!5e0!3m2!1sen!2seg!4v1787737317384!5m2!1sen!2seg";
+        iframe.title = "Balady Cafe location in Sharm El Sheikh";
+        iframe.loading = "lazy";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+        mapContainer.replaceChildren(iframe);
+    });
 }
