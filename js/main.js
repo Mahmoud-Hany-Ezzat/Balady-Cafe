@@ -162,6 +162,108 @@ if (currentYear) {
 
 
 /* =========================================================
+   OPEN / CLOSED STATUS
+   Hours: daily 09:00 until 04:00 the next morning, Cairo time.
+   ========================================================= */
+
+const statusBadges = document.querySelectorAll("[data-open-status]");
+const statusTexts = document.querySelectorAll("[data-open-status-text]");
+
+function getCairoHour() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Cairo",
+        hour: "numeric",
+        minute: "numeric",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
+    const hour = Number(parts.find((p) => p.type === "hour")?.value);
+    const minute = Number(parts.find((p) => p.type === "minute")?.value);
+
+    return hour + minute / 60;
+}
+
+function updateOpenStatus() {
+    let hour;
+
+    try {
+        hour = getCairoHour();
+    } catch {
+        return; // Keep the static "Open daily" text.
+    }
+
+    if (Number.isNaN(hour)) return;
+
+    const isOpen = hour >= 9 || hour < 4;
+    const label = isOpen
+        ? "Open now · until 4 AM"
+        : "Closed · opens 9 AM";
+    const detail = isOpen
+        ? "Open now, until 4 AM."
+        : "Closed right now. We open again at 9 AM.";
+
+    statusBadges.forEach((badge) => {
+        badge.classList.toggle("is-open", isOpen);
+        badge.classList.toggle("is-closed", !isOpen);
+        const span = badge.querySelector("span");
+        if (span) span.textContent = label;
+    });
+
+    statusTexts.forEach((el) => {
+        el.textContent = detail;
+    });
+}
+
+if (statusBadges.length || statusTexts.length) {
+    updateOpenStatus();
+    setInterval(updateOpenStatus, 60 * 1000);
+}
+
+
+/* =========================================================
+   ORDER LIKE A REGULAR
+   ========================================================= */
+
+const sugarOrders = {
+    sada: {
+        ar: "واحد قهوة سادة",
+        translit: "“Wahed ahwa sada”",
+        meaning: "One coffee, no sugar. Strong and bitter, the purist's order."
+    },
+    reeha: {
+        ar: "واحد قهوة ع الريحة",
+        translit: "“Wahed ahwa ’al-reeha”",
+        meaning: "One coffee, just a hint of sugar. Literally: “to the scent.”"
+    },
+    mazbout: {
+        ar: "واحد قهوة مظبوط",
+        translit: "“Wahed ahwa mazbout”",
+        meaning: "One coffee, medium sweet. The way most people take it."
+    },
+    ziyada: {
+        ar: "واحد قهوة زيادة",
+        translit: "“Wahed ahwa ziyada”",
+        meaning: "One coffee, extra sweet. No judgement here."
+    }
+};
+
+const orderAr = document.querySelector("[data-order-ar]");
+const orderTranslit = document.querySelector("[data-order-translit]");
+const orderMeaning = document.querySelector("[data-order-meaning]");
+
+document.querySelectorAll('input[name="sugar"]').forEach((input) => {
+    input.addEventListener("change", () => {
+        const order = sugarOrders[input.value];
+        if (!order || !orderAr) return;
+
+        orderAr.textContent = order.ar;
+        if (orderTranslit) orderTranslit.textContent = order.translit;
+        if (orderMeaning) orderMeaning.textContent = order.meaning;
+    });
+});
+
+
+/* =========================================================
    MAPS EMBED (click-to-load)
    ========================================================= */
 

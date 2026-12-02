@@ -3,60 +3,67 @@
 
 <head>
   <meta charset="UTF-8" />
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Balady Cafe is a heritage-inspired Egyptian café in Sharm El Sheikh, serving coffee, tea, memories, and a warm local atmosphere." />
+    content="Balady Cafe (قهوة بلدي) is an Egyptian ahwa in Sharm El Sheikh. Tea in a glass, coffee the way you take it, old cinema faces on the walls. Open daily 9 AM – 4 AM." />
   <meta name="keywords"
-    content="Balady Cafe, Egyptian cafe Sharm El Sheikh, heritage café Egypt, coffee shop Sharm El Sheikh, traditional Egyptian café" />
+    content="Balady Cafe, قهوة بلدي, Egyptian ahwa Sharm El Sheikh, Egyptian coffee Sharm El Sheikh, traditional Egyptian café, Cleopatra Mall cafe" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#17100b" />
+  <meta name="theme-color" content="#1b1510" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Balady Cafe" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Balady Cafe | Egyptian Heritage Café in Sharm El Sheikh" />
+  <meta property="og:locale:alternate" content="ar_EG" />
+  <meta property="og:title" content="Balady Cafe · قهوة بلدي | Egyptian Ahwa in Sharm El Sheikh" />
   <meta property="og:description"
-    content="A nostalgic Egyptian café experience celebrating heritage, coffee, music and memories in Sharm El Sheikh." />
+    content="An Egyptian ahwa in Sharm El Sheikh. Tea in a glass, coffee the way you take it, and a chair for as long as you want it." />
   <meta property="og:image" content="https://balady-cafe.vercel.app/assets/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Balady Cafe — Egyptian heritage café interior in Sharm El Sheikh" />
+  <meta property="og:image:alt" content="Balady Cafe — Egyptian ahwa interior in Sharm El Sheikh" />
   <meta property="og:url" content="https://balady-cafe.vercel.app/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Balady Cafe | Sharm El Sheikh" />
+  <meta name="twitter:title" content="Balady Cafe · قهوة بلدي | Sharm El Sheikh" />
   <meta name="twitter:description"
-    content="A warm Egyptian heritage cafe in Sharm El Sheikh with coffee, memories, and culture." />
+    content="An Egyptian ahwa in Sharm El Sheikh. Open daily from 9 AM until 4 AM." />
   <meta name="twitter:image" content="https://balady-cafe.vercel.app/assets/images/og-image.jpg" />
-  <meta name="twitter:image:alt" content="Balady Cafe — Egyptian heritage café interior in Sharm El Sheikh" />
+  <meta name="twitter:image:alt" content="Balady Cafe — Egyptian ahwa interior in Sharm El Sheikh" />
   <meta name="google-site-verification" content="CilgiVI6qbobBowp5HnszWh7PIR9JIiZIiOLGzsyGDY" />
   <link rel="canonical" href="https://balady-cafe.vercel.app/" />
 
-  <title>Balady Cafe | Egyptian Heritage Café in Sharm El Sheikh</title>
+  <title>Balady Cafe · قهوة بلدي | Egyptian Ahwa in Sharm El Sheikh</title>
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png" />
   <link rel="apple-touch-icon" href="assets/images/logo.png" />
   <link rel="preload" as="image" href="assets/images/hero-poster.webp" fetchpriority="high" />
 
-  <!-- Fonts are self-hosted (see css/style.css @font-face rules); no external font request needed. -->
+  <!-- Latin fonts are self-hosted (see css/style.css). Arabic faces come from Google Fonts. -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-400-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-sans-3-latin-400-normal.woff2" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" />
 
-  <!-- Styles -->
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
-  <link rel="stylesheet" href="css/animations.css" />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "CafeOrCoffeeShop",
       "name": "Balady Cafe",
+      "alternateName": "قهوة بلدي",
       "image": "https://balady-cafe.vercel.app/assets/images/og-image.jpg",
-      "description": "Balady Cafe is a heritage-inspired Egyptian café in Sharm El Sheikh, blending traditional coffee culture, warm hospitality, and nostalgic memories.",
+      "description": "An Egyptian ahwa in Sharm El Sheikh serving Egyptian tea and coffee in a traditional café setting.",
       "servesCuisine": "Egyptian",
       "priceRange": "$$",
       "hasMenu": "https://balady-cafe.foodics.online/menu/-318382",
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:00",
+        "closes": "04:00"
+      }],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Block 27 & 28, Hadekat Al Hayawan Street, Cleopatra Mall",
@@ -72,8 +79,7 @@
       "url": "https://balady-cafe.vercel.app/",
       "sameAs": [
         "https://www.instagram.com/balady.cafe",
-        "https://www.facebook.com/share/1BnWgUwWyb/",
-        "https://www.tiktok.com/@balady.cafe"
+        "https://www.facebook.com/share/1BnWgUwWyb/"
       ],
       "areaServed": "Sharm El Sheikh"
     }
@@ -82,26 +88,26 @@
 
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- Header -->
   <header class="site-header" id="site-header">
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="nav-shell">
 
       <a href="#home" class="brand" aria-label="Balady Cafe home">
-        <img src="assets/images/logo.png" alt="Balady Cafe" class="brand-logo" width="180" height="60" />
+        <img src="assets/images/logo.png" alt="" class="brand-logo" width="52" height="52" />
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#story">Our Story</a>
-        <a href="#experience">Experience</a>
-        <a href="#menu">Menu</a>
-        <a href="#visit">Visit Us</a>
+        <a href="#story"><span lang="ar">الحكاية</span>Story</a>
+        <a href="#order"><span lang="ar">الطلب</span>How to order</a>
+        <a href="#menu"><span lang="ar">المنيو</span>Menu</a>
+        <a href="#visit"><span lang="ar">العنوان</span>Find us</a>
       </nav>
 
-      <a href="https://maps.app.goo.gl/EaSBtoV6YePAR4ze6?g_st=aw" class="nav-cta" target="_blank"
-        rel="noopener noreferrer">
-        Get Directions
-      </a>
+      <p class="open-status" data-open-status aria-live="polite">
+        <i aria-hidden="true"></i><span>Open daily · 9 AM – 4 AM</span>
+      </p>
 
       <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false"
         aria-controls="mobile-nav">
@@ -113,193 +119,176 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="#story">Our Story</a>
-    <a href="#experience">Experience</a>
-    <a href="#menu">Menu</a>
-    <a href="#visit">Visit Us</a>
+    <a href="#story"><span lang="ar">الحكاية</span>Story</a>
+    <a href="#order"><span lang="ar">الطلب</span>How to order</a>
+    <a href="#menu"><span lang="ar">المنيو</span>Menu</a>
+    <a href="#visit"><span lang="ar">العنوان</span>Find us</a>
+    <a href="https://maps.app.goo.gl/EaSBtoV6YePAR4ze6?g_st=aw" target="_blank" rel="noopener noreferrer"
+      class="mobile-nav-cta">Get directions ↗</a>
   </nav>
 
 
-
-  <main>
+  <main id="main">
 
     <!-- Hero -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" aria-labelledby="hero-title">
 
-      <video class="hero-video" data-lazy muted loop playsinline preload="none"
-        poster="assets/images/hero-poster.webp" aria-hidden="true">
+      <video class="hero-video" data-lazy muted loop playsinline preload="none" poster="assets/images/hero-poster.webp"
+        aria-hidden="true">
         <source data-src="assets/video/hero.mp4" type="video/mp4" />
       </video>
-
-      <div class="hero-overlay"></div>
-      <div class="hero-vignette"></div>
-      <div class="hero-grain"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <div class="hero-inner">
+        <p class="hero-place">
+          <span lang="ar" dir="rtl">شرم الشيخ</span>
+          <span>Sharm El Sheikh, South Sinai</span>
+        </p>
 
-          <p class="hero-location reveal">
-            Sharm El Sheikh · Egypt
-          </p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-title-ar" lang="ar" dir="rtl">قهوة بلدي</span>
+          <span class="hero-title-en">Balady Cafe</span>
+        </h1>
 
-          <h1 class="hero-title">
-            <span class="reveal">
-              Taste Egypt.
-            </span>
+        <p class="hero-copy">
+          An Egyptian <em>ahwa</em> by Cleopatra Mall. Tea in a glass, coffee the way you take it,
+          and a chair for as long as you want it.
+        </p>
 
-            <em class="reveal">
-              Feel the Story.
-            </em>
-          </h1>
-
-          <p class="hero-copy reveal">
-            Step into the warmth, memories and timeless spirit of
-            Egyptian café culture.
-          </p>
-
-          <div class="hero-actions reveal">
-
-            <a href="#story" class="btn btn-primary">
-              Discover Balady
-
-              <span aria-hidden="true">
-                ↓
-              </span>
-            </a>
-
-            <a href="#visit" class="btn btn-ghost">
-              Visit Us
-
-              <span aria-hidden="true">
-                ↗
-              </span>
-            </a>
-
-          </div>
-
+        <div class="hero-actions">
+          <a href="https://maps.app.goo.gl/EaSBtoV6YePAR4ze6?g_st=aw" class="btn btn-tea" target="_blank"
+            rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+          <a href="#menu" class="btn btn-line">See the menu</a>
         </div>
       </div>
 
-      <a href="#story" class="scroll-cue" aria-label="Discover Balady">
-        <span>Explore</span>
-        <i></i>
-      </a>
-
+      <p class="hero-hours" lang="ar" dir="rtl" aria-label="Open from 9 in the morning until 4 at dawn">
+        من ٩ الصبح <span>لحد</span> ٤ الفجر
+      </p>
     </section>
+
+    <div class="tile-band" aria-hidden="true"></div>
 
 
     <!-- Story -->
-    <section class="story-section" id="story" aria-labelledby="story-title">
-      <div class="story-shell">
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="shell story-shell">
 
         <div class="story-copy" data-reveal>
-          <p class="story-eyebrow">Our story</p>
-          <h2 class="story-title" id="story-title">Come in.<br /><span>Take your time.</span></h2>
-          <p class="story-lead">
-            A cup of coffee, a familiar song, and a good reason to sit a little longer.
+          <p class="kicker"><span lang="ar">الحكاية</span> Our story</p>
+
+          <h2 id="story-title">
+            <span class="ar-head" lang="ar" dir="rtl">ادخل واقعد براحتك</span>
+            <span class="en-head">Come in. Sit as long as you like.</span>
+          </h2>
+
+          <p>
+            In Egypt, <em>ahwa</em> means two things: the coffee, and the place you drink it.
+            The ahwa is where the street sits down. Neighbours argue about football, someone
+            orders the same tea they've ordered for twenty years, and nobody checks the time.
           </p>
-          <p class="story-text">
-            That’s the kind of place we want Balady to be. An Egyptian café
-            in Sharm El Sheikh, with wooden tables, old cinema portraits,
-            and music that feels familiar.
+          <p>
+            Balady means <em>"from here"</em>. We built ours in Sharm El Sheikh with wooden tables,
+            portraits from the old black-and-white films, and songs you'll recognise before the
+            first verse ends. Come for one tea. Stay for the second.
           </p>
-          <p class="story-text">
-            Stop by for tea. Bring a friend for coffee. There’s no special
-            occasion needed.
-          </p>
-          <a href="#visit" class="story-link">
-            Find us in Sharm El Sheikh <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
+        <figure class="story-media" data-reveal data-reveal-delay="120">
+          <div class="mashrabiya-frame">
+            <video class="story-video" data-lazy muted loop playsinline preload="none"
+              poster="assets/images/story-poster.webp" aria-label="Behind the counter at Balady Cafe">
+              <source data-src="assets/video/story.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <figcaption><span lang="ar">ورا البار</span> Behind the counter</figcaption>
+        </figure>
 
-        <div class="story-media" data-reveal data-reveal-delay="150">
-          <video class="story-video" data-lazy muted loop playsinline preload="none"
-            poster="assets/images/story-poster.webp" aria-label="Video of Balady Cafe">
-            <source data-src="assets/video/story.mp4" type="video/mp4" />
-            Your browser does not support video.
-            <a href="assets/video/story.mp4">Watch the Balady Cafe video</a>.
-          </video>
-        </div>
       </div>
     </section>
 
 
-    <!-- Experience -->
-    <section class="experience-section" id="experience" aria-labelledby="experience-title">
-      <div class="experience-shell">
+    <!-- Inside -->
+    <section class="inside" aria-labelledby="inside-title">
+      <div class="shell">
+        <h2 class="inside-title" id="inside-title" data-reveal>
+          <span lang="ar" dir="rtl">جوه القهوة</span>
+          <span class="en-head">What's inside</span>
+        </h2>
 
-        <div class="experience-heading" data-reveal>
-          <div class="experience-heading-main">
-            <p class="experience-eyebrow">
-              <span>The experience</span>
-            </p>
+        <ul class="inside-list">
+          <li data-reveal>
+            <span class="inside-ar" lang="ar" dir="rtl">ترابيزة خشب</span>
+            <h3>A wooden table</h3>
+            <p>Low light, worn wood, chairs pulled close. Bring a friend, or bring nobody and watch the room.</p>
+          </li>
+          <li data-reveal data-reveal-delay="100">
+            <span class="inside-ar" lang="ar" dir="rtl">وشوش السينما</span>
+            <h3>Faces from the old films</h3>
+            <p>Stars of black-and-white Egyptian cinema on the walls, the same ones your grandparents queued to see.</p>
+          </li>
+          <li data-reveal data-reveal-delay="200">
+            <span class="inside-ar" lang="ar" dir="rtl">مزيكا زمان</span>
+            <h3>Songs from back then</h3>
+            <p>The classics play low enough to talk over and loud enough to hum along to.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-            <h2 id="experience-title">
-              Feel at home
-              <span>at Balady.</span>
-            </h2>
-          </div>
 
-          <p class="experience-intro">
-            Settle into a chair, order your usual, and let the conversation carry on.
-            Balady is made for slow moments, familiar faces, and good company.
+    <!-- How to order -->
+    <section class="order" id="order" aria-labelledby="order-title">
+      <div class="shell order-shell">
+
+        <div class="order-copy" data-reveal>
+          <p class="kicker kicker-light"><span lang="ar">اطلب زي الزبون</span> Order like a regular</p>
+          <h2 id="order-title">
+            <span class="ar-head" lang="ar" dir="rtl">قهوتك إيه؟</span>
+            <span class="en-head">How do you take your coffee?</span>
+          </h2>
+          <p>
+            Egyptian coffee is brewed with the sugar already in the pot, so the sweetness has to be
+            decided up front. Four words cover it. Pick one and say it to whoever's behind the counter.
           </p>
         </div>
 
-        <div class="experience-grid">
+        <div class="order-slip" data-reveal data-reveal-delay="120">
+          <fieldset class="sugar-picker">
+            <legend>Sweetness</legend>
+            <label>
+              <input type="radio" name="sugar" value="sada" />
+              <span class="pick-ar" lang="ar">سادة</span>
+              <span class="pick-en">No sugar</span>
+            </label>
+            <label>
+              <input type="radio" name="sugar" value="reeha" />
+              <span class="pick-ar" lang="ar">ع الريحة</span>
+              <span class="pick-en">A hint</span>
+            </label>
+            <label>
+              <input type="radio" name="sugar" value="mazbout" checked />
+              <span class="pick-ar" lang="ar">مظبوط</span>
+              <span class="pick-en">Medium</span>
+            </label>
+            <label>
+              <input type="radio" name="sugar" value="ziyada" />
+              <span class="pick-ar" lang="ar">زيادة</span>
+              <span class="pick-en">Sweet</span>
+            </label>
+          </fieldset>
 
-          <article class="experience-card" data-reveal data-reveal-delay="0">
-            <div class="experience-card-top">
-              <span class="experience-number" aria-hidden="true">01</span>
+          <div class="order-line" aria-live="polite">
+            <p class="order-say">Say:</p>
+            <p class="order-ar" lang="ar" dir="rtl" data-order-ar>واحد قهوة مظبوط</p>
+            <p class="order-translit" data-order-translit>"Wahed ahwa mazbout"</p>
+            <p class="order-meaning" data-order-meaning>One coffee, medium sweet. The way most people take it.</p>
+          </div>
 
-              <span class="experience-line" aria-hidden="true"></span>
-            </div>
-
-            <div class="experience-card-content">
-              <h3>Pull up a chair.</h3>
-
-              <p>
-                Warm light, wooden tables, and old cinema portraits create a familiar
-                place for conversation, company, or a quiet moment of your own.
-              </p>
-            </div>
-          </article>
-
-          <article class="experience-card" data-reveal data-reveal-delay="120">
-            <div class="experience-card-top">
-              <span class="experience-number" aria-hidden="true">02</span>
-
-              <span class="experience-line" aria-hidden="true"></span>
-            </div>
-
-            <div class="experience-card-content">
-              <h3>Have your usual.</h3>
-
-              <p>
-                Traditional coffee, Egyptian tea, fresh juices, and familiar favourites.
-                Order what you love and make yourself comfortable.
-              </p>
-            </div>
-          </article>
-
-          <article class="experience-card" data-reveal data-reveal-delay="240">
-            <div class="experience-card-top">
-              <span class="experience-number" aria-hidden="true">03</span>
-
-              <span class="experience-line" aria-hidden="true"></span>
-            </div>
-
-            <div class="experience-card-content">
-              <h3>Stay for a song.</h3>
-
-              <p>
-                Egyptian music, classic faces, and details inspired by the memories
-                we grew up with give Balady its unmistakable character.
-              </p>
-            </div>
-          </article>
-
+          <p class="order-note">
+            <span lang="ar">شاي؟</span> Tea comes in a clear glass. Ask for it
+            <em>"bi-laban"</em> if you want milk in it.
+          </p>
         </div>
 
       </div>
@@ -307,407 +296,130 @@
 
 
     <!-- Menu -->
-    <section class="menu-section" id="menu">
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="shell menu-shell">
 
-      <div class="menu-shell">
-
-        <div class="menu-copy">
-
-          <p class="section-kicker">
-            Our Menu
-          </p>
-
-          <h2 data-reveal>
-            Find your
-
-            <span>
-              Balady favorite.
-            </span>
+        <div class="menu-copy" data-reveal>
+          <p class="kicker"><span lang="ar">المنيو</span> The menu</p>
+          <h2 id="menu-title">
+            <span class="ar-head" lang="ar" dir="rtl">اختار اللي يعجبك</span>
+            <span class="en-head">Have a look before you sit down.</span>
           </h2>
-
           <p>
-            Explore our drinks, coffee and café selections.
-            Scan the QR code or open the menu directly
-            from your phone.
+            Coffee, tea, fresh juice and the rest. The full menu lives online, with prices.
+            Scan the code or open it here.
           </p>
-
-          <a href="https://balady-cafe.foodics.online/menu/-318382" class="btn menu-button-link" target="_blank"
-            rel="noopener noreferrer">
-            View Full Menu
-
-            <span aria-hidden="true">
-              ↗
-            </span>
-          </a>
-
+          <a href="https://balady-cafe.foodics.online/menu/-318382" class="btn btn-ink" target="_blank"
+            rel="noopener noreferrer">Open the full menu <span aria-hidden="true">↗</span></a>
         </div>
 
-
-        <div class="menu-qr-card" data-reveal>
-
-          <div class="qr-frame">
-            <img src="assets/images/menu.jpeg" alt="Scan to view the Balady Cafe menu" loading="lazy" decoding="async"
-              width="400" height="400" />
+        <figure class="menu-board" data-reveal data-reveal-delay="120">
+          <div class="menu-board-frame">
+            <img src="assets/images/menu.jpeg" alt="QR code that opens the Balady Cafe menu" loading="lazy"
+              decoding="async" width="400" height="400" />
           </div>
-
-          <div class="qr-content">
-            <span>Scan to explore</span>
-
-            <strong>
-              Our Menu
-            </strong>
-
-            <p>
-              Point your camera at the QR code
-              to open the Balady menu.
-            </p>
-          </div>
-
-        </div>
+          <figcaption>
+            <span lang="ar" dir="rtl">صوّر الكود</span>
+            Point your phone camera here
+          </figcaption>
+        </figure>
 
       </div>
-
     </section>
 
 
     <!-- Visit -->
-    <section class="visit-section" id="visit">
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="shell visit-shell">
 
-      <div class="visit-shell">
-
-        <div class="visit-copy">
-
-          <p class="section-kicker">
-            Visit Balady
-          </p>
-
-          <h2 data-reveal>
-            Come for the coffee.
-
-            <span>
-              Stay for the story.
-            </span>
+        <div class="visit-copy" data-reveal>
+          <p class="kicker kicker-light"><span lang="ar">العنوان</span> Find us</p>
+          <h2 id="visit-title">
+            <span class="ar-head" lang="ar" dir="rtl">مستنيينك</span>
+            <span class="en-head">We'll keep a chair for you.</span>
           </h2>
 
-          <p class="visit-intro">
-            Experience Balady in the heart of Sharm El Sheikh.
-          </p>
-
-
-          <div class="visit-details">
-
-            <div class="visit-detail">
-
-              <span>
-                Location
-              </span>
-
-              <p>
-                Block 27 &amp; 28,<br />
-                Hadekat Al Hayawan Street,<br />
-                Cleopatra Mall,<br />
-                Sharm El Sheikh
-              </p>
-
-            </div>
-
-            <div class="visit-detail">
-
-              <span>
-                Opening Hours
-              </span>
-
-              <p>
-                Daily
-                <br />
-                9:00 AM – 04:00 AM
-              </p>
-
-            </div>
-
+          <div class="street-sign" role="img"
+            aria-label="Street sign: Hadekat Al Hayawan Street, Cleopatra Mall, Block 27 and 28, Sharm El Sheikh">
+            <span class="sign-ar" lang="ar" dir="rtl">شارع حديقة الحيوان</span>
+            <span class="sign-en">Hadekat Al Hayawan St.</span>
+            <span class="sign-sub">Cleopatra Mall · Block 27 &amp; 28 · Sharm El Sheikh</span>
           </div>
 
+          <dl class="visit-facts">
+            <div>
+              <dt>Open</dt>
+              <dd>Every day, 9 AM until 4 AM</dd>
+            </div>
+            <div>
+              <dt>Right now</dt>
+              <dd data-open-status-text>Open daily, 9 AM – 4 AM</dd>
+            </div>
+          </dl>
 
-          <div class="visit-actions">
-
-            <a href="https://maps.app.goo.gl/EaSBtoV6YePAR4ze6?g_st=aw" target="_blank" rel="noopener noreferrer"
-              class="btn visit-primary">
-              Get Directions
-
-              <span aria-hidden="true">
-                ↗
-              </span>
-            </a>
-
-            <a href="#home" class="visit-secondary">
-              Back to top ↑
-            </a>
-
-          </div>
-
+          <a href="https://maps.app.goo.gl/EaSBtoV6YePAR4ze6?g_st=aw" target="_blank" rel="noopener noreferrer"
+            class="btn btn-tea">Get directions <span aria-hidden="true">↗</span></a>
         </div>
 
-
-        <div class="visit-visual" data-reveal>
-
-          <div class="visit-map" id="visit-map">
-            <button type="button" class="visit-map-load" id="visit-map-load"
-              aria-label="Load interactive Google Map for Balady Cafe">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8Z"
-                  fill="none" stroke="currentColor" stroke-width="1.6" />
-                <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
-              </svg>
-              <span>Load interactive map</span>
-            </button>
-          </div>
-
-          <div class="visit-card">
-            <span>Sharm El Sheikh</span>
-
-            <strong>
-              Balady Cafe
-            </strong>
-
-            <small>
-              Egyptian Heritage · Coffee · Memories
-            </small>
-          </div>
-
+        <div class="visit-map" id="visit-map" data-reveal data-reveal-delay="120">
+          <button type="button" class="visit-map-load" id="visit-map-load"
+            aria-label="Load interactive Google Map for Balady Cafe">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8Z" fill="none"
+                stroke="currentColor" stroke-width="1.6" />
+              <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>Load the map</span>
+            <small>Opens Google Maps inside the page</small>
+          </button>
         </div>
 
       </div>
-
     </section>
 
-
-    <!-- Social -->
-    <section class="social-section">
-
-      <div class="social-inner">
-
-        <p>
-          Follow the story
-        </p>
-
-        <h2 data-reveal>
-          Stay close to
-
-          <span>
-            Balady.
-          </span>
-        </h2>
-
-        <p class="social-copy">
-          Follow Balady Cafe for moments, music,
-          Egyptian memories and everything happening
-          at the café.
-        </p>
-
-
-        <div class="social-links">
-
-          <a href="https://www.instagram.com/balady.cafe?igsi=MTB5dW5nMXdyMGR1dA==" target="_blank"
-            rel="noopener noreferrer" aria-label="Follow Balady Cafe on Instagram">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-
-              <circle cx="12" cy="12" r="4"></circle>
-
-              <circle cx="17.5" cy="6.5" r="1" class="social-icon-fill"></circle>
-            </svg>
-
-            <span class="social-name">
-              Instagram
-            </span>
-
-            <span class="social-arrow" aria-hidden="true">
-              ↗
-            </span>
-
-          </a>
-
-
-          <a href="https://www.facebook.com/share/1BnWgUwWyb/" target="_blank" rel="noopener noreferrer"
-            aria-label="Follow Balady Cafe on Facebook">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h4v-8h3.5l.5-4H13V9c0-.7.3-1 1-1Z" class="social-icon-fill">
-              </path>
-            </svg>
-
-            <span class="social-name">
-              Facebook
-            </span>
-
-            <span class="social-arrow" aria-hidden="true">
-              ↗
-            </span>
-
-          </a>
-
-
-          <a href="https://www.tiktok.com/@balady.cafe?_r=1&_t=ZS-99Bkp4zJVXM" target="_blank" rel="noopener noreferrer"
-            aria-label="Follow Balady Cafe on TikTok">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M14 3v11.2a4.2 4.2 0 1 1-3.6-4.15v3.45a1.4 1.4 0 1 0 .8 1.26V3h2.8Zm0 0c.5 2.8 2.1 4.4 5 5v3.2c-2.1-.2-3.7-.9-5-2Z"
-                class="social-icon-fill"></path>
-            </svg>
-
-            <span class="social-name">
-              TikTok
-            </span>
-
-            <span class="social-arrow" aria-hidden="true">
-              ↗
-            </span>
-
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
+    <div class="tile-band" aria-hidden="true"></div>
 
   </main>
 
 
   <!-- Footer -->
   <footer class="site-footer">
+    <div class="shell">
 
-    <div class="footer-shell">
+      <div class="footer-top">
+        <p class="footer-sign-off">
+          <span lang="ar" dir="rtl">نورتونا</span>
+          <span class="footer-sign-en">You lit up the place. Come again.</span>
+        </p>
 
-      <div class="footer-main">
-
-        <div class="footer-brand-column">
-
-          <a href="#home" class="footer-brand" aria-label="Balady Cafe home">
-            <img src="assets/images/logo.png" alt="Balady Cafe" width="220" height="76" loading="lazy" decoding="async" />
+        <div class="footer-socials" aria-label="Balady Cafe on social media">
+          <a href="https://www.instagram.com/balady.cafe?igsi=MTB5dW5nMXdyMGR1dA==" target="_blank"
+            rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" class="icon-fill"></circle>
+            </svg>
+            Instagram
           </a>
-
-          <p>
-            A nostalgic Egyptian café experience
-            celebrating heritage, coffee, music and memories
-            in Sharm El Sheikh.
-          </p>
-
-        </div>
-
-
-        <div class="footer-column">
-
-          <span class="footer-label">
-            Explore
-          </span>
-
-          <nav class="footer-links">
-            <a href="#story">Our Story</a>
-            <a href="#experience">Experience</a>
-            <a href="#menu">Menu</a>
-            <a href="#visit">Visit Us</a>
-          </nav>
-
-        </div>
-
-
-        <div class="footer-column">
-
-          <span class="footer-label">
-            Follow Balady
-          </span>
-
-          <div class="footer-socials">
-
-            <a href="https://www.instagram.com/balady.cafe?igsi=MTB5dW5nMXdyMGR1dA==" target="_blank"
-              rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle cx="17.5" cy="6.5" r="1" class="social-icon-fill"></circle>
-              </svg>
-
-              Instagram
-            </a>
-
-
-            <a href="https://www.facebook.com/share/1BnWgUwWyb/" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h4v-8h3.5l.5-4H13V9c0-.7.3-1 1-1Z" class="social-icon-fill">
-                </path>
-              </svg>
-
-              Facebook
-            </a>
-
-
-            <a href="https://www.tiktok.com/@balady.cafe?_r=1&_t=ZS-99Bkp4zJVXM" target="_blank"
-              rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M14 3v11.2a4.2 4.2 0 1 1-3.6-4.15v3.45a1.4 1.4 0 1 0 .8 1.26V3h2.8Zm0 0c.5 2.8 2.1 4.4 5 5v3.2c-2.1-.2-3.7-.9-5-2Z"
-                  class="social-icon-fill"></path>
-              </svg>
-
-              TikTok
-            </a>
-
-          </div>
-
-        </div>
-
-
-        <div class="footer-column footer-visit">
-
-          <span class="footer-label">
-            Find Us
-          </span>
-
-          <p>
-            Block 27 &amp; 28<br />
-            Hadekat Al Hayawan Street<br />
-            Cleopatra Mall<br />
-            Sharm El Sheikh
-          </p>
-
-          <a href="https://maps.app.goo.gl/EaSBtoV6YePAR4ze6?g_st=aw" target="_blank" rel="noopener noreferrer"
-            class="footer-direction">
-            Get Directions
-            <span>↗</span>
+          <a href="https://www.facebook.com/share/1BnWgUwWyb/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v8h4v-8h3.5l.5-4H13V9c0-.7.3-1 1-1Z" class="icon-fill">
+              </path>
+            </svg>
+            Facebook
           </a>
-
         </div>
-
       </div>
 
-
-      <div class="footer-divider"></div>
-
-
       <div class="footer-bottom">
-
-        <span>
-          © <span id="current-year"></span> Balady Cafe
-        </span>
-
-        <span>
-          Egyptian Heritage · Sharm El Sheikh
-        </span>
-
-        <a href="#home">
-          Back to top ↑
-        </a>
-
+        <span>© <span id="current-year"></span> Balady Cafe · <span lang="ar">قهوة بلدي</span></span>
+        <span>Cleopatra Mall, Sharm El Sheikh</span>
+        <a href="#home">Back to top ↑</a>
       </div>
 
     </div>
-
   </footer>
-
 
   <script src="js/animations.js" defer></script>
   <script src="js/main.js" defer></script>
