@@ -12,6 +12,7 @@ The site is built to feel like a real Egyptian ahwa rather than a generic café 
 - **Ahwa palette.** Green-painted walls, limewashed plaster, tea amber, brass and cement-tile red.
 - **Local details.** Cement-tile dividers, a mashrabiya frame around the video, the address on a Cairo-style blue street sign, and the opening hours on a painted sign.
 - **Order like a regular.** Pick a coffee sweetness (sada, ʿal-reeha, mazbout, ziyada) and the page shows what to say at the counter, with transliteration and meaning.
+- **Shisha.** A section with a drawn shisha and the words you'll hear around one (hagar, mo'assel, tofahtein, ghayar el-fahm), with an 18+ notice.
 - **Live open/closed status.** Uses Cairo time against the opening hours (daily, 9 AM – 4 AM).
 
 ## Stack
